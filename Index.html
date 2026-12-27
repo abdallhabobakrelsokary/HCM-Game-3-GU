@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galala University (GU) — HCM Project: Game 3</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            guNavy: '#1B3687',
+            guGreen: '#91C054',
+            guGray: '#6E7072',
+          },
+        },
+      },
+    };
+  </script>
+  <!-- QRCode.js CDN (non-blocking, with graceful fallback) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f7fa;
+      color: #1B3687;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .qr-box img, .qr-box canvas {
+      margin: 0 auto;
+      display: block;
+      max-width: 100%;
+      height: auto !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-[#1B3687] text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+      <!-- Official Galala University Emblem on Crisp White Pill -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="bg-white rounded-xl px-2 py-1.5 shadow-sm border border-white/80 flex items-center gap-2 shrink-0">
+          <!-- Compact GU Square Emblem SVG -->
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Galala University Emblem">
+            <rect x="4" y="4" width="112" height="112" stroke="#1B3687" stroke-width="7" fill="#FFFFFF"/>
+            <rect x="13" y="13" width="94" height="94" fill="#91C054"/>
+            <!-- Galala Mountain Ridge Silhouette -->
+            <path d="M13 38 L24 34 L33 29 L43 32 L54 27 L64 31 L74 28 L86 35 L95 39 L107 49 L107 52 L93 43 L83 39 L73 34 L63 36 L53 33 L42 37 L32 35 L23 39 L13 42 Z" fill="#1B3687"/>
+            <!-- Crisp White Outline Under Mountain Ridge -->
+            <path d="M13 42 L23 39 L32 35 L42 37 L53 33 L63 36 L73 34 L83 39 L93 43 L107 52" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Sweeping White Curved Hill / Wave Paths -->
+            <path d="M13 48 C34 44, 52 56, 70 64 C84 70, 96 63, 107 54" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M13 64 C32 54, 48 58, 66 67 C82 75, 95 70, 107 60" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+            <!-- Clean Geometric White "GU" Letters -->
+            <path d="M55 83 C52 76, 45 73, 37 73 C25 73, 18 81, 18 90 C18 99, 25 104, 37 104 C48 104, 55 98, 55 89 L38 89" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M67 74 L67 90 C67 99, 73 104, 83 104 C93 104, 99 99, 99 90 L99 74" stroke="#FFFFFF" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="hidden sm:flex flex-col leading-none pr-1">
+            <span class="text-[11px] font-extrabold tracking-tight text-[#1B3687]">GALALA</span>
+            <span class="text-[11px] font-extrabold tracking-tight text-[#1B3687]">UNIVERSITY</span>
+            <span class="w-10 h-[2px] bg-[#1B3687] my-0.5"></span>
+            <span class="text-[7px] font-semibold text-[#6E7072]">Powered by ASU</span>
+          </div>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#91C054]">Galala University (GU)</span>
+            <span id="storageBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-green-200 border border-white/15">
+              Ready
+            </span>
+          </div>
+          <h1 class="text-sm sm:text-base font-bold leading-tight truncate">HCM Project: Game 3 — Autobis Complete</h1>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btnOpenQR" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#91C054] hover:bg-[#7fb042] active:scale-95 text-[#1B3687] text-xs sm:text-sm font-bold transition shadow-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="3" width="7" height="7" rx="1" />
+            <rect x="14" y="3" width="7" height="7" rx="1" />
+            <rect x="3" y="14" width="7" height="7" rx="1" />
+            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2v2h-2zM19 14h2v2h-2z" />
+          </svg>
+          <span>QR Codes</span>
+        </button>
+        <button id="btnBackToPlayer" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-semibold transition">
+          Player View
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PINNED COUNTDOWN TIMER (ACTIVE ROUND ONLY) ==================== -->
+  <div id="timerBanner" class="hidden sticky top-[68px] z-20 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3">
+      <div class="flex items-center justify-between gap-4 mb-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#91C054] animate-pulse shrink-0"></span>
+          <span class="text-xs sm:text-sm font-semibold text-slate-600 truncate">
+            Competitor: <strong id="activePlayerLabel" class="text-[#1B3687]"></strong>
+          </span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Time Left</span>
+          <span id="timerDisplay" class="text-xl sm:text-2xl font-extrabold tabular-nums text-[#1B3687]">02:00</span>
+        </div>
+      </div>
+      <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+        <div id="timerProgressBar" class="h-full bg-[#91C054] transition-all duration-500 rounded-full" style="width: 100%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ===== VIEW 1: COMPETITOR NAME ENTRY ===== -->
+    <section id="viewEntry" class="max-w-lg mx-auto mt-2 sm:mt-8">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200/80 overflow-hidden">
+        <!-- Official Galala University Horizontal Logo Lockup on Crisp White Banner -->
+        <div class="bg-white px-6 pt-7 pb-5 border-b border-slate-100 flex flex-col items-center text-center">
+          <svg class="w-full max-w-[330px] h-auto mb-4" viewBox="0 0 420 130" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Galala University Powered by Arizona State University">
+            <!-- Left Square Emblem -->
+            <rect x="6" y="6" width="118" height="118" stroke="#1B3687" stroke-width="7.5" fill="#FFFFFF"/>
+            <rect x="16" y="16" width="98" height="98" fill="#91C054"/>
+            <!-- Mountain Ridge Silhouette -->
+            <path d="M16 42 L28 38 L38 32 L49 36 L60 30 L71 34 L82 31 L94 39 L103 43 L114 54 L114 57 L100 47 L90 43 L80 37 L69 40 L59 36 L48 41 L37 39 L27 43 L16 46 Z" fill="#1B3687"/>
+            <!-- White Outline Underneath Mountain Ridge -->
+            <path d="M16 46 L27 43 L37 39 L48 41 L59 36 L69 40 L80 37 L90 43 L100 47 L114 57" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Sweeping White Curved Hill/Wave Paths -->
+            <path d="M16 52 C38 48, 56 61, 75 69 C90 75, 102 68, 114 59" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M16 69 C36 59, 53 63, 72 72 C88 80, 101 75, 114 65" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+            <!-- Wide Geometric White "GU" -->
+            <path d="M60 88 C57 81, 50 78, 42 78 C29 78, 22 86, 22 95 C22 104, 29 110, 42 110 C53 110, 60 104, 60 95 L43 95" stroke="#FFFFFF" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M72 79 L72 95 C72 104, 78 110, 89 110 C100 110, 106 104, 106 95 L106 79" stroke="#FFFFFF" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Right Wordmark -->
+            <text x="142" y="39" fill="#1B3687" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="1.2">GALALA</text>
+            <text x="142" y="72" fill="#1B3687" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="0.8">UNIVERSITY</text>
+            <rect x="143" y="81" width="114" height="6" fill="#1B3687"/>
+            <text x="143" y="102" fill="#6E7072" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Powered by</text>
+            <text x="143" y="122" fill="#6E7072" font-family="Inter, Arial, sans-serif" font-size="18.5" font-weight="700">Arizona State University</text>
+          </svg>
+          <div class="w-full pt-3 border-t border-slate-100">
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#1B3687] tracking-tight">HCM Project — Game 3 (Autobis Complete)</h2>
+            <p class="text-xs sm:text-sm text-[#6E7072] mt-0.5">Human Capital Management • Shared Global Room</p>
+          </div>
+        </div>
+
+        <form id="entryForm" class="p-6 sm:p-8 space-y-5">
+          <div>
+            <label for="playerNameInput" class="block text-sm font-semibold text-[#1B3687] mb-2">
+              Enter Your Full Name
+            </label>
+            <input
+              id="playerNameInput"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="e.g., Ahmed Hassan"
+              class="w-full px-4 py-3.5 rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1B3687] focus:ring-4 focus:ring-[#1B3687]/15 outline-none text-base transition"
+            />
+            <p id="nameError" class="hidden text-xs text-red-600 font-medium mt-1.5">Please enter your full name to begin.</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs sm:text-sm text-slate-600 space-y-1.5">
+            <div class="flex items-center gap-2 font-semibold text-[#1B3687]">
+              <span class="inline-block w-2 h-2 rounded-full bg-[#91C054]"></span>
+              Round Rules
+            </div>
+            <p>• You have <strong>120 seconds (2:00)</strong> to complete all <strong>6 HCM categories</strong>.</p>
+            <p>• Use the sub-topic hints under each card to guide your answers.</p>
+            <p>• Your answers auto-submit when the timer reaches <strong>00:00</strong>.</p>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-[#1B3687] hover:bg-[#142a6b] active:scale-[0.99] text-white font-bold text-base shadow-md transition flex items-center justify-center gap-2">
+            <span>Start 120s Round</span>
+            <svg class="w-5 h-5 text-[#91C054]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6l6 6-6 6" />
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 2: ACTIVE GAME ROUND ===== -->
+    <section id="viewGame" class="hidden max-w-4xl mx-auto">
+      <form id="gameForm" class="space-y-5">
+        <div id="categoriesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <!-- 6 Category Cards injected via JS -->
+        </div>
+
+        <div class="pt-2 pb-6 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <p class="text-xs sm:text-sm text-slate-500 text-center sm:text-left">
+            Double-check your answers or submit early to record a faster time.
+          </p>
+          <button id="btnSubmitAnswers" type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-[#1B3687] hover:bg-[#142a6b] active:scale-[0.99] text-white font-bold text-base shadow-md transition">
+            Submit Answers
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== VIEW 3: SUBMISSION CONFIRMATION ===== -->
+    <section id="viewConfirmation" class="hidden max-w-3xl mx-auto">
+      <div class="bg-white rounded-3xl shadow-lg border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-[#1B3687] to-[#2647a6] px-6 py-7 text-white text-center">
+          <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#91C054]/20 border border-[#91C054] mb-3">
+            <svg class="w-8 h-8 text-[#91C054]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h2 class="text-2xl font-extrabold">Submission Received!</h2>
+          <p id="confirmSubtitle" class="text-sm text-blue-100 mt-1"></p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <div id="confirmAnswersList" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Player's own submitted answers -->
+          </div>
+
+          <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-slate-500">Your answers have been sent to the Host for grading.</p>
+            <button id="btnPlayAgain" type="button" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#1B3687] hover:bg-[#142a6b] text-white font-bold text-sm transition">
+              Play Again
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 4: PRIVATE HOST ANSWER VIEWER ===== -->
+    <section id="viewHost" class="hidden space-y-6">
+      <!-- Host Top Bar & Tabs with Official GU Horizontal Lockup -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <svg class="w-52 h-auto shrink-0" viewBox="0 0 420 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Galala University Logo">
+            <rect x="6" y="6" width="118" height="118" stroke="#1B3687" stroke-width="7.5" fill="#FFFFFF"/>
+            <rect x="16" y="16" width="98" height="98" fill="#91C054"/>
+            <path d="M16 42 L28 38 L38 32 L49 36 L60 30 L71 34 L82 31 L94 39 L103 43 L114 54 L114 57 L100 47 L90 43 L80 37 L69 40 L59 36 L48 41 L37 39 L27 43 L16 46 Z" fill="#1B3687"/>
+            <path d="M16 46 L27 43 L37 39 L48 41 L59 36 L69 40 L80 37 L90 43 L100 47 L114 57" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M16 52 C38 48, 56 61, 75 69 C90 75, 102 68, 114 59" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M16 69 C36 59, 53 63, 72 72 C88 80, 101 75, 114 65" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+            <path d="M60 88 C57 81, 50 78, 42 78 C29 78, 22 86, 22 95 C22 104, 29 110, 42 110 C53 110, 60 104, 60 95 L43 95" stroke="#FFFFFF" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M72 79 L72 95 C72 104, 78 110, 89 110 C100 110, 106 104, 106 95 L106 79" stroke="#FFFFFF" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="142" y="39" fill="#1B3687" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="1.2">GALALA</text>
+            <text x="142" y="72" fill="#1B3687" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="0.8">UNIVERSITY</text>
+            <rect x="143" y="81" width="114" height="6" fill="#1B3687"/>
+            <text x="143" y="102" fill="#6E7072" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Powered by</text>
+            <text x="143" y="122" fill="#6E7072" font-family="Inter, Arial, sans-serif" font-size="18.5" font-weight="700">Arizona State University</text>
+          </svg>
+          <div class="sm:border-l sm:border-slate-200 sm:pl-4">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#91C054]/20 text-[#1B3687]">Host Mode</span>
+              <span id="hostSyncStatus" class="text-xs font-medium text-slate-500">Live</span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-[#1B3687] mt-1">Host Answer Viewer &amp; Grading</h2>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="tabBtnSubmissions" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#1B3687] text-white transition">
+            Live Submissions (<span id="submissionCount">0</span>)
+          </button>
+          <button id="tabBtnReference" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            HCM Reference Guide
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: LIVE SUBMISSIONS & GRADING -->
+      <div id="hostTabSubmissions" class="space-y-6">
+        <!-- Live Leaderboard -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h3 class="text-base font-bold text-[#1B3687] flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#91C054]"></span>
+              Live Leaderboard
+            </h3>
+            <button id="btnResetAll" type="button" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
+              Reset Room / Clear All
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 4: PRIVATE HOST ANSWER VIEWER ===== -->
+    <section id="viewHost" class="hidden space-y-6">
+      <!-- Host Top Bar & Tabs -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-[#D4AF37]/20 text-[#8a6d12]">Host Mode</span>
+            <span id="hostSyncStatus" class="text-xs font-medium text-slate-500">Live</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-[#0F2A4A] mt-1">Host Answer Viewer &amp; Grading</h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="tabBtnSubmissions" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-[#0F2A4A] text-white transition">
+            Live Submissions (<span id="submissionCount">0</span>)
+          </button>
+          <button id="tabBtnReference" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            HCM Reference Guide
+          </button>
+        </div>
+      </div>
+
+      <!-- TAB 1: LIVE SUBMISSIONS & GRADING -->
+      <div id="hostTabSubmissions" class="space-y-6">
+        <!-- Live Leaderboard -->
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h3 class="text-base font-bold text-[#0F2A4A] flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#D4AF37]"></span>
+              Live Leaderboard
+            </h3>
+            <button id="btnResetAll" type="button" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
+              Reset / Clear All Submissions
+            </button>
+          </div>
+          <div id="leaderboardContainer" class="overflow-x-auto">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+        <!-- Detailed Submissions Cards -->
+        <div id="submissionsList" class="space-y-4">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- TAB 2: SEARCHABLE HCM REFERENCE GUIDE -->
+      <div id="hostTabReference" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-[#1B3687]">Master HCM Reference Guide</h3>
+              <p class="text-xs text-slate-500">Instant verification across all 6 Human Capital Management categories.</p>
+            </div>
+            <div class="relative w-full sm:w-80">
+              <input
+                id="refSearchInput"
+                type="text"
+                placeholder="Search terms (e.g., OKRs, Onboarding, LMS, DEI)..."
+                class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1B3687] outline-none text-sm transition"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+                  <th class="py-3 px-4 rounded-tl-xl">Category</th>
+                  <th class="py-3 px-4">Key Clinical Concept</th>
+                  <th class="py-3 px-4 rounded-tr-xl">Verification Details &amp; Acceptable Terms</th>
+                </tr>
+              </thead>
+              <tbody id="refTableBody" class="divide-y divide-slate-100">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-auto border-t border-slate-200 bg-white py-4 px-4">
+    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Galala University (GU) — Powered by Arizona State University • HCM Project: Game 3</p>
+      <button id="btnFooterHost" type="button" class="text-slate-400 hover:text-[#1B3687] font-medium underline underline-offset-2 transition">
+        Host Dashboard
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== DUAL QR CODES MODAL ==================== -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-[#1B3687]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200 max-h-[92vh] flex flex-col">
+      <div class="bg-[#1B3687] text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">Scan to Join or Host</h3>
+          <p class="text-xs text-blue-200">High-contrast QR codes for players and the private host dashboard</p>
+        </div>
+        <button id="btnCloseQR" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <!-- Player QR -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col items-center text-center">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#91C054]/25 text-[#1B3687] mb-3">1. Player QR Code</span>
+          <div id="qrPlayerContainer" class="qr-box bg-white p-3 rounded-2xl border border-slate-200 shadow-sm w-48 h-48 flex items-center justify-center mb-3"></div>
+          <p class="text-xs text-slate-600 mb-3">Competitor Name Entry &amp; 120s Round</p>
+          <button id="btnCopyPlayerLink" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#91C054] hover:bg-[#7fb042] text-[#1B3687] text-xs font-bold transition">
+            Copy Player Link
+          </button>
+        </div>
+
+        <!-- Host QR -->
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col items-center text-center">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#1B3687]/15 text-[#1B3687] mb-3">2. Host Answer Viewer</span>
+          <div id="qrHostContainer" class="qr-box bg-white p-3 rounded-2xl border border-slate-200 shadow-sm w-48 h-48 flex items-center justify-center mb-3"></div>
+          <p class="text-xs text-slate-600 mb-3">Private Live Grading &amp; Reference Guide</p>
+          <button id="btnCopyHostLink" type="button" class="w-full py-2.5 px-4 rounded-xl bg-[#1B3687] hover:bg-[#142a6b] text-white text-xs font-bold transition">
+            Copy Host Link
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-[#0F2A4A]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
+      <h3 class="text-lg font-extrabold text-[#0F2A4A]">Clear All Submissions?</h3>
+      <p class="text-sm text-slate-600 mt-2">This will permanently remove all player submissions and scores from the current session. This action cannot be undone.</p>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button id="btnCancelReset" type="button" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">
+          Cancel
+        </button>
+        <button id="btnConfirmReset" type="button" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition">
+          Yes, Clear All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-[#0F2A4A] text-white text-sm font-semibold shadow-xl border border-white/10">
+    Copied to clipboard!
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * Galala University (GU) — HCM Project: Game 3
+     * Zero-blocking initialization with automatic Firebase Firestore -> localStorage fallback.
+     */
+
+    // 1. CORE HCM CATEGORIES & HINTS
+    const HCM_CATEGORIES = [
+      {
+        id: 'core_hr',
+        title: '1. Core HR & Employee Lifecycle',
+        hints: 'Onboarding, Transfers, Offboarding, Personnel Files',
+        placeholder: 'Write terms related to Core HR & Employee Lifecycle...'
+      },
+      {
+        id: 'talent_acq',
+        title: '2. Talent Acquisition & Recruitment',
+        hints: 'Sourcing, Screening, Interviewing, Employer Branding',
+        placeholder: 'Write terms related to Talent Acquisition & Recruitment...'
+      },
+      {
+        id: 'performance',
+        title: '3. Performance & Talent Management',
+        hints: 'KPIs, OKRs, Appraisals, Succession Planning',
+        placeholder: 'Write terms related to Performance & Talent Management...'
+      },
+      {
+        id: 'compensation',
+        title: '4. Compensation, Payroll & Benefits',
+        hints: 'Salary Structures, Payroll Processing, Incentives, Insurance',
+        placeholder: 'Write terms related to Compensation, Payroll & Benefits...'
+      },
+      {
+        id: 'learning',
+        title: '5. Learning & Development',
+        hints: 'Training Programs, Upskilling, LMS, Career Paths',
+        placeholder: 'Write terms related to Learning & Development...'
+      },
+      {
+        id: 'analytics',
+        title: '6. HR Analytics, Compliance & Culture',
+        hints: 'Turnover Metrics, Labor Law, Engagement, DEI',
+        placeholder: 'Write terms related to HR Analytics, Compliance & Culture...'
+      }
+    ];
+
+    // 2. MASTER HCM REFERENCE GUIDE DATA (HOST TAB 2)
+    const HCM_REFERENCE_DATA = [
+      { category: 'Core HR & Employee Lifecycle', concept: 'Onboarding & Orientation', details: 'New-hire induction, pre-boarding, 30-60-90 day plans, buddy programs, probation tracking, policy acknowledgement.' },
+      { category: 'Core HR & Employee Lifecycle', concept: 'Transfers, Promotions & Offboarding', details: 'Internal mobility, job rotation, exit interviews, knowledge transfer, clearance checklists, alumni networks.' },
+      { category: 'Core HR & Employee Lifecycle', concept: 'HRIS & Personnel Files', details: 'Employee master data, digital personnel records, attendance & leave management, org charts, employment contracts.' },
+      { category: 'Talent Acquisition & Recruitment', concept: 'Sourcing & Employer Branding', details: 'Job boards, LinkedIn recruiting, employee referrals, campus hiring, Employee Value Proposition (EVP), career portals.' },
+      { category: 'Talent Acquisition & Recruitment', concept: 'Screening & Interviewing', details: 'Applicant Tracking System (ATS), resume screening, structured/behavioral interviews (STAR), assessment centers, background checks.' },
+      { category: 'Performance & Talent Management', concept: 'Goal Setting & Appraisals', details: 'KPIs (Key Performance Indicators), OKRs (Objectives & Key Results), 360-degree feedback, continuous check-ins, annual reviews.' },
+      { category: 'Performance & Talent Management', concept: 'Succession & High-Potentials', details: '9-Box grid, talent pools, leadership pipelines, Performance Improvement Plans (PIPs), retention strategies.' },
+      { category: 'Compensation, Payroll & Benefits', concept: 'Salary Structures & Incentives', details: 'Job grading, pay bands, market benchmarking, merit increases, bonuses, commissions, stock options / ESOPs.' },
+      { category: 'Compensation, Payroll & Benefits', concept: 'Payroll & Employee Benefits', details: 'Payroll processing, tax & social insurance deductions, health/medical insurance, retirement plans, wellness stipends.' },
+      { category: 'Learning & Development', concept: 'Training & Upskilling', details: 'Training Needs Analysis (TNA), upskilling, reskilling, workshops, coaching, mentoring, leadership development.' },
+      { category: 'Learning & Development', concept: 'LMS & Career Paths', details: 'Learning Management System (LMS), e-learning, microlearning, Individual Development Plans (IDPs), competency frameworks.' },
+      { category: 'HR Analytics, Compliance & Culture', concept: 'HR Metrics & People Analytics', details: 'Turnover rate, retention rate, time-to-hire, cost-per-hire, absenteeism, eNPS (Employee Net Promoter Score), HR dashboards.' },
+      { category: 'HR Analytics, Compliance & Culture', concept: 'Compliance, Engagement & DEI', details: 'Labor law compliance, workplace safety (HSE), employee relations, Diversity Equity & Inclusion (DEI), psychological safety, company culture.' }
+    ];
+// ... existing code ... -->
+    // 8. RENDER 6 HCM CATEGORY CARDS
+    function renderCategoryInputs() {
+      el.categoriesContainer.innerHTML = HCM_CATEGORIES.map(
+        (cat) => `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between focus-within:border-[#1B3687] focus-within:ring-2 focus-within:ring-[#1B3687]/15 transition">
+            <div>
+              <label for="cat_${cat.id}" class="block text-base font-bold text-[#1B3687]">${escapeHtml(cat.title)}</label>
+              <p class="text-xs text-slate-500 mt-1 mb-3 leading-relaxed">
+                <span class="font-semibold text-[#5a8526]">Hints:</span> ${escapeHtml(cat.hints)}
+              </p>
+            </div>
+            <textarea
+              id="cat_${cat.id}"
+              name="${cat.id}"
+              rows="3"
+              placeholder="${escapeHtml(cat.placeholder)}"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-[#1B3687] outline-none text-sm resize-none transition"
+            ></textarea>
+          </div>
+        `
+      ).join('');
+    }
+// ... existing code ... -->
+    function updateTimerUI() {
+      el.timerDisplay.textContent = formatTime(timeRemaining);
+      const pct = Math.max(0, (timeRemaining / ROUND_DURATION_SEC) * 100);
+      el.timerProgressBar.style.width = `${pct}%`;
+
+      // Color states: GU green normal, amber <30s, red <15s
+      el.timerProgressBar.classList.remove('bg-[#91C054]', 'bg-amber-500', 'bg-red-600');
+      el.timerDisplay.classList.remove('text-[#1B3687]', 'text-amber-600', 'text-red-600');
+
+      if (timeRemaining <= 15) {
+        el.timerProgressBar.classList.add('bg-red-600');
+        el.timerDisplay.classList.add('text-red-600');
+      } else if (timeRemaining <= 30) {
+        el.timerProgressBar.classList.add('bg-amber-500');
+        el.timerDisplay.classList.add('text-amber-600');
+      } else {
+        el.timerProgressBar.classList.add('bg-[#91C054]');
+        el.timerDisplay.classList.add('text-[#1B3687]');
+      }
+    }
+// ... existing code ... -->
+    function renderQRCode(container, url) {
+      container.innerHTML = '';
+      try {
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(container, {
+            text: url,
+            width: 168,
+            height: 168,
+            colorDark: '#1B3687',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+          });
+          return;
+        }
+      } catch (e) {
+        // Fall through to clean image fallback
+      }
+      const img = document.createElement('img');
+      img.alt = 'QR Code';
+      img.width = 168;
+      img.height = 168;
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=168x168&color=1B3687&bgcolor=FFFFFF&data=${encodeURIComponent(url)}`;
+      img.onerror = () => {
+        container.innerHTML = `<div class="text-xs text-slate-500 p-3">Use the Copy Link button below to share.</div>`;
+      };
+      container.appendChild(img);
+    }
+// ... existing code ... -->
+    el.tabBtnSubmissions.addEventListener('click', () => {
+      el.hostTabSubmissions.classList.remove('hidden');
+      el.hostTabReference.classList.add('hidden');
+      el.tabBtnSubmissions.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-[#1B3687] text-white transition';
+      el.tabBtnReference.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+    });
+
+    el.tabBtnReference.addEventListener('click', () => {
+      el.hostTabReference.classList.remove('hidden');
+      el.hostTabSubmissions.classList.add('hidden');
+      el.tabBtnReference.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-[#1B3687] text-white transition';
+      el.tabBtnSubmissions.className = 'px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+    });
+// ... existing code ... -->
