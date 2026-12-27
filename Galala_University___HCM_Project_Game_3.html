@@ -1,0 +1,847 @@
+<!-- ... existing code ... -->
+      <!-- Centered Intro Card -->
+      <div class="flex-1 flex items-center justify-center p-4 sm:p-6 pb-12">
+        <div class="gu-card rounded-3xl w-full max-w-xl p-6 sm:p-10 text-center relative overflow-hidden">
+          <!-- Brand Top Bar -->
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-gu-navy via-gu-green to-gu-navy"></div>
+
+          <!-- EXACT GALALA UNIVERSITY LOGO (INLINE SVG — TAP 5x FOR HOST) -->
+          <div class="flex justify-center mb-6 pt-1">
+            <button type="button" onclick="handleLogoTap()" class="focus:outline-none select-none cursor-pointer" title="Galala University">
+              <svg class="w-full max-w-[330px] sm:max-w-[380px] h-auto" viewBox="0 0 460 155" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Galala University — Powered by Arizona State University">
+                <!-- Left Square Emblem: Outer Navy Border -->
+                <rect x="6" y="10" width="132" height="132" fill="#FFFFFF" stroke="#1F357B" stroke-width="6"/>
+                <!-- Inner Vibrant Galala Green Square -->
+                <rect x="16" y="20" width="112" height="112" fill="#92C155"/>
+                <!-- Upper White Sky Cutout Behind Mountain Ridge -->
+                <path d="M16 20 H128 V61 L115 50 L105 42 L95 45 L83 36 L72 32 L63 34 L54 31 L42 36 L34 32 L24 38 L16 42 Z" fill="#FFFFFF"/>
+                <!-- Dark Navy Jagged Mountain Ridge Silhouette -->
+                <path d="M16 42 L26 37 L35 33 L44 37 L55 32 L65 35 L74 33 L85 38 L96 46 L106 43 L116 51 L128 62 L128 67 L115 55 L105 48 L94 51 L83 43 L72 39 L63 41 L54 38 L43 43 L34 40 L24 44 L16 47 Z" fill="#1F357B"/>
+                <!-- Two Smooth Sweeping White Contour / Wave Curves -->
+                <path d="M16 57 C34 49, 52 55, 68 67 C84 79, 102 82, 124 62" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <path d="M16 74 C38 62, 54 63, 72 74 C88 84, 104 86, 128 69" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <!-- Clean Modern White Sans-Serif "GU" in Lower Half -->
+                <g stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <path d="M65 92 C60 85, 51 82, 43 85 C31 89, 27 101, 30 112 C34 123, 46 127, 57 123 C64 120, 68 113, 68 106 H51"/>
+                  <path d="M81 85 V108 C81 119, 89 125, 99 125 C109 125, 117 119, 117 108 V85"/>
+                </g>
+
+                <!-- Right Wordmark: GALALA UNIVERSITY -->
+                <text x="158" y="47" fill="#1F357B" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="37" letter-spacing="1.2">GALALA</text>
+                <text x="158" y="84" fill="#1F357B" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="37" letter-spacing="1.2">UNIVERSITY</text>
+                <!-- Solid Navy Horizontal Accent Bar -->
+                <rect x="160" y="96" width="136" height="6.5" fill="#1F357B"/>
+                <!-- Powered by Arizona State University -->
+                <text x="160" y="121" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="15">Powered by</text>
+                <text x="160" y="143" fill="#6B7280" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="20.5" letter-spacing="-0.2">Arizona State University</text>
+              </svg>
+            </button>
+          </div>
+<!-- ... existing code ... -->
+    <!-- Host Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- Storage Mode & Live Multi-Phone Sync Setup Banner (Shown in Local Fallback Mode) -->
+      <div id="host-cloud-setup-banner" class="hidden gu-card rounded-2xl p-4 sm:p-5 border-2 border-amber-300 bg-amber-50/70 no-print">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[10px] font-black uppercase tracking-wider">Local Mode Active</span>
+              <h3 class="text-sm sm:text-base font-black text-gu-navy">Connect Live Multi-Phone Sync (Optional for Google Sites / External Hosting)</h3>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Right now answers save locally on this browser so you can test immediately. To receive answers live from <strong>all students' phones</strong> on Google Sites or Netlify:
+              <strong>(1)</strong> Go to <em>console.firebase.google.com</em> → Create Project → Build → <strong>Realtime Database</strong> (Test Mode).
+              <strong>(2)</strong> Copy your database URL (e.g. <code class="bg-white px-1 py-0.5 rounded border border-amber-200 text-[11px]">https://your-app-default-rtdb.firebaseio.com</code>).
+              <strong>(3)</strong> Paste it below and click <strong>Save &amp; Test</strong>.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 shrink-0 w-full lg:w-auto">
+            <input id="input-cloud-db-url" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com"
+              class="flex-1 lg:w-72 px-3 py-2 rounded-xl bg-white border border-amber-300 text-xs font-mono text-gu-navy placeholder-slate-400 focus:outline-none focus:border-gu-navy" />
+            <button onclick="saveAndTestCloudDbUrl()" class="px-4 py-2 rounded-xl bg-gu-navy hover:bg-gu-navyDark text-white font-extrabold text-xs transition shrink-0">
+              Save &amp; Test Connection
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Cloud Sync Pill (Shown when Tier 1 or Tier 2 is connected) -->
+      <div id="host-sync-status-bar" class="hidden flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 no-print">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="host-sync-status-text">Connected to Live Cloud Sync</span>
+        </div>
+        <button id="btn-change-cloud-db" onclick="toggleCloudSetupBanner()" class="hidden text-gu-navy underline font-extrabold hover:text-gu-navyDark">
+          Change Database URL
+        </button>
+      </div>
+
+      <!-- Summary Stats Bar (Total Players, Avg Filled, Latest Submission) -->
+<!-- ... existing code ... -->
+  <!-- ======================================================================= -->
+  <!-- TWO SEPARATE QR CODES MODAL (100% ISO/IEC 18004 SPEC-COMPLIANT)         -->
+  <!-- ======================================================================= -->
+  <div id="dual-qr-modal" class="hidden fixed inset-0 z-50 bg-gu-navy/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto no-print">
+    <div class="gu-card rounded-3xl p-5 sm:p-7 max-w-4xl w-full pop-in my-auto relative">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-widest text-gu-greenDark">Galala University • HCM Project Game 3</span>
+          <h3 class="text-xl sm:text-2xl font-black text-gu-navy">2 Separate QR Codes (Player &amp; Host)</h3>
+        </div>
+        <button onclick="closeDualQrModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 transition shrink-0">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Instruction Box when running inside Preview / Google Sites Embed Iframe -->
+      <div id="qr-preview-warning" class="hidden mb-4 p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-300 text-gu-navy text-xs sm:text-sm font-semibold flex items-start gap-2.5">
+        <span class="text-lg leading-none">ℹ️</span>
+        <div>
+          <strong>Paste your Published Game Link below</strong> to generate real, working QR codes (e.g., your Google Sites published link or Netlify/GitHub link).
+        </div>
+      </div>
+
+      <!-- Mode Toggle: Single Link vs Google Sites (2 Separate Pages) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="inline-flex rounded-xl bg-gu-bg border border-slate-200 p-1">
+          <button id="btn-qr-mode-single" type="button" onclick="setQrLinkMode('single')"
+            class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition bg-gu-navy text-white">
+            Single Link Mode (Netlify / GitHub / Web)
+          </button>
+          <button id="btn-qr-mode-gsites" type="button" onclick="setQrLinkMode('gsites')"
+            class="px-3.5 py-2 rounded-lg text-xs font-extrabold transition text-gu-slate hover:text-gu-navy">
+            Google Sites Mode (2 Separate Pages)
+          </button>
+        </div>
+        <button type="button" onclick="clearSavedQrLinks()" class="text-xs font-bold text-gu-slate hover:text-gu-navy underline">
+          Clear Saved Links
+        </button>
+      </div>
+
+      <!-- Mode 1 Input: Single Link Mode -->
+      <div id="qr-input-single-wrap" class="mb-5 p-3.5 rounded-2xl bg-gu-bg border border-slate-200">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <label for="input-live-base-url" class="text-[11px] font-extrabold uppercase tracking-wider text-gu-navy">
+            Published Game URL (Single Link)
+          </label>
+          <span class="text-[11px] text-gu-slate font-medium">Auto-generates Player URL &amp; Host URL (?role=host)</span>
+        </div>
+        <input id="input-live-base-url" type="url" oninput="handleSingleUrlInput(this.value)"
+          placeholder="https://your-site.netlify.app/ or https://username.github.io/gu-hcm/"
+          class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-mono text-gu-navy placeholder-slate-400 focus:outline-none focus:border-gu-navy" />
+      </div>
+
+      <!-- Mode 2 Inputs: Google Sites (2 Separate Pages) -->
+      <div id="qr-input-gsites-wrap" class="hidden mb-5 p-3.5 rounded-2xl bg-gu-bg border border-slate-200 space-y-3">
+        <p class="text-[11px] text-gu-slate font-medium">
+          In Google Sites, create 2 pages: set <code class="bg-white px-1 rounded border">FORCE_ROLE: 'player'</code> on the Player page and <code class="bg-white px-1 rounded border">FORCE_ROLE: 'host'</code> on the Host page, then paste both published links below:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label for="input-gsites-player-url" class="block text-[11px] font-extrabold uppercase tracking-wider text-gu-navy mb-1">
+              Player Page Published URL
+            </label>
+            <input id="input-gsites-player-url" type="url" oninput="handleGsitesUrlInput('player', this.value)"
+              placeholder="https://sites.google.com/view/your-site/player"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-mono text-gu-navy placeholder-slate-400 focus:outline-none focus:border-gu-navy" />
+          </div>
+          <div>
+            <label for="input-gsites-host-url" class="block text-[11px] font-extrabold uppercase tracking-wider text-gu-navy mb-1">
+              Host Page Published URL
+            </label>
+            <input id="input-gsites-host-url" type="url" oninput="handleGsitesUrlInput('host', this.value)"
+              placeholder="https://sites.google.com/view/your-site/host"
+              class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-mono text-gu-navy placeholder-slate-400 focus:outline-none focus:border-gu-navy" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Two QR Cards Side-by-Side -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- CARD 1: PLAYER QR CODE -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-gu-bg border-2 border-gu-green/60 text-center flex flex-col items-center">
+          <span class="px-3.5 py-1 rounded-full bg-gu-green text-gu-navy text-xs font-black uppercase tracking-wider mb-1.5">
+            PLAYER QR CODE
+          </span>
+          <p class="text-xs text-gu-slate mb-3">
+            Share with competitors to scan &amp; start the 120s HCM challenge.
+          </p>
+
+          <!-- Pure White Container + Crisp Black/White Canvas OR Empty Placeholder -->
+          <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm mb-3 inline-flex items-center justify-center min-w-[220px] min-h-[220px]">
+            <canvas id="canvas-qr-player" class="qr-canvas hidden"></canvas>
+            <div id="placeholder-qr-player" class="p-6 text-center max-w-[220px]">
+              <div class="text-3xl mb-2">🔗</div>
+              <p class="text-xs font-bold text-gu-navy">No Published Link Yet</p>
+              <p class="text-[11px] text-gu-slate mt-1">Paste your real <code class="font-mono">https://</code> link above to generate the Player QR.</p>
+            </div>
+          </div>
+
+          <!-- Live Verification Badge -->
+          <div id="verify-badge-player" class="mb-3 px-3 py-1 rounded-full text-[11px] font-extrabold"></div>
+
+          <!-- Exact Encoded URL Box -->
+          <div id="url-box-player" class="w-full p-2 rounded-xl bg-white border border-slate-200 text-[11px] font-mono text-gu-navy break-all select-all text-left mb-3 max-h-16 overflow-y-auto"></div>
+
+          <!-- 3 Action Buttons -->
+          <div class="grid grid-cols-3 gap-2 w-full mt-auto">
+            <button id="btn-dl-qr-player" onclick="downloadBrandedQrPng('player')"
+              class="py-2.5 px-2 rounded-xl bg-gu-green hover:bg-gu-greenDark disabled:opacity-40 disabled:cursor-not-allowed text-gu-navy font-extrabold text-xs transition">
+              ⬇ Download PNG
+            </button>
+            <button id="btn-cp-qr-player" onclick="copyToClipboard(getPlayerUrl(), 'Player link copied!')"
+              class="py-2.5 px-2 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-300 text-gu-navy font-bold text-xs transition">
+              📋 Copy Link
+            </button>
+            <button id="btn-op-qr-player" onclick="openTestLink(getPlayerUrl())"
+              class="py-2.5 px-2 rounded-xl bg-gu-navy/10 hover:bg-gu-navy/20 disabled:opacity-40 disabled:cursor-not-allowed text-gu-navy font-bold text-xs transition">
+              ↗ Open Link
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 2: HOST QR CODE (PRIVATE) -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-gu-bg border-2 border-gu-navy/40 text-center flex flex-col items-center">
+          <span class="px-3.5 py-1 rounded-full bg-gu-navy text-white text-xs font-black uppercase tracking-wider mb-1.5">
+            HOST QR CODE (PRIVATE)
+          </span>
+          <p class="text-xs text-gu-slate mb-3">
+            Keep private for the Host to view &amp; grade all saved answers.
+          </p>
+
+          <!-- Pure White Container + Crisp Black/White Canvas OR Empty Placeholder -->
+          <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm mb-3 inline-flex items-center justify-center min-w-[220px] min-h-[220px]">
+            <canvas id="canvas-qr-host" class="qr-canvas hidden"></canvas>
+            <div id="placeholder-qr-host" class="p-6 text-center max-w-[220px]">
+              <div class="text-3xl mb-2">🔒</div>
+              <p class="text-xs font-bold text-gu-navy">No Published Link Yet</p>
+              <p class="text-[11px] text-gu-slate mt-1">Paste your real <code class="font-mono">https://</code> link above to generate the Host QR.</p>
+            </div>
+          </div>
+
+          <!-- Live Verification Badge -->
+          <div id="verify-badge-host" class="mb-3 px-3 py-1 rounded-full text-[11px] font-extrabold"></div>
+
+          <!-- Exact Encoded URL Box -->
+          <div id="url-box-host" class="w-full p-2 rounded-xl bg-white border border-slate-200 text-[11px] font-mono text-gu-navy break-all select-all text-left mb-3 max-h-16 overflow-y-auto"></div>
+
+          <!-- 3 Action Buttons -->
+          <div class="grid grid-cols-3 gap-2 w-full mt-auto">
+            <button id="btn-dl-qr-host" onclick="downloadBrandedQrPng('host')"
+              class="py-2.5 px-2 rounded-xl bg-gu-navy hover:bg-gu-navyDark disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs transition">
+              ⬇ Download PNG
+            </button>
+            <button id="btn-cp-qr-host" onclick="copyToClipboard(getHostUrl(), 'Private Host link copied!')"
+              class="py-2.5 px-2 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-300 text-gu-navy font-bold text-xs transition">
+              📋 Copy Link
+            </button>
+            <button onclick="openHostDirectTest()"
+              class="py-2.5 px-2 rounded-xl bg-gu-navy/10 hover:bg-gu-navy/20 text-gu-navy font-bold text-xs transition">
+              ↗ Open Host
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- ... existing code ... -->
+  <!-- ======================================================================= -->
+  <!-- FIREBASE + PURE-JS ISO/IEC 18004 QR CODE ENGINE + APP LOGIC             -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 0. EASY PUBLISHING CONFIGURATION (FOR GOOGLE SITES / NETLIFY / GITHUB)
+    // =========================================================================
+    const GU_CONFIG = {
+      // 'auto' = detects ?role=host or #host. Change to 'player' or 'host' if using two separate Google Sites pages.
+      FORCE_ROLE: 'auto',
+      // For Google Sites / external hosting: paste your free Firebase Realtime Database URL here
+      // e.g. "https://your-project-default-rtdb.firebaseio.com"
+      CLOUD_DB_URL: ''
+    };
+// ... existing code ...
+    // =========================================================================
+    // 3. ROUTE DETECTION + 3-TIER HYBRID STORAGE ADAPTER
+    // =========================================================================
+    function isHostRoute() {
+      if (GU_CONFIG.FORCE_ROLE === 'host') return true;
+      if (GU_CONFIG.FORCE_ROLE === 'player') return false;
+      const params = new URLSearchParams(window.location.search);
+      const hash = (window.location.hash || '').toLowerCase();
+      return params.get('role') === 'host' || hash.includes('host');
+    }
+
+    const LOCAL_SUBS_KEY = 'gu_hcm_game3_local_submissions';
+    const CLOUD_DB_STORAGE_KEY = 'gu_hcm_cloud_db_url';
+    const QR_MODE_STORAGE_KEY = 'gu_hcm_qr_mode';
+    const QR_SINGLE_URL_KEY = 'gu_hcm_qr_single_url';
+    const QR_GSITES_PLAYER_KEY = 'gu_hcm_qr_gsites_player_url';
+    const QR_GSITES_HOST_KEY = 'gu_hcm_qr_gsites_host_url';
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'gu-hcm-game3-default';
+    let firebaseConfig = null;
+    try {
+      firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+    } catch (e) {
+      firebaseConfig = null;
+    }
+
+    let app, auth, db;
+    let currentUser = null;
+    let storageTier = 'local'; // 'firestore' | 'rtdb' | 'local'
+    let activeCloudDbUrl = '';
+    let hostUnsubscribe = null;
+    let hostPollInterval = null;
+
+    // Player State
+    let playerName = '';
+    let playerAnswers = ['', '', '', '', '', ''];
+    let secondsRemaining = FIXED_TIME_SECONDS;
+    let gameTimerInterval = null;
+    let isSubmitting = false;
+
+    // Host State
+    let submissions = [];
+    let hostViewMode = 'cards'; // 'cards' | 'table'
+    let hostGrades = {};
+    let logoTapTimestamps = [];
+
+    // QR State
+    let qrLinkMode = 'single'; // 'single' | 'gsites'
+    let savedSingleUrl = '';
+    let savedGsitesPlayerUrl = '';
+    let savedGsitesHostUrl = '';
+    let lastQrObjects = { player: null, host: null };
+
+    function safeGetStorage(key) {
+      try { return localStorage.getItem(key) || ''; } catch { return ''; }
+    }
+    function safeSetStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch {}
+    }
+
+    function normalizeDbUrl(url) {
+      return (url || '').trim().replace(/\/+$/, '');
+    }
+
+    function resolveCloudDbUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const fromQuery = normalizeDbUrl(params.get('db'));
+      if (fromQuery && isValidHttpUrl(fromQuery)) {
+        safeSetStorage(CLOUD_DB_STORAGE_KEY, fromQuery);
+        return fromQuery;
+      }
+      const fromConfig = normalizeDbUrl(GU_CONFIG.CLOUD_DB_URL);
+      if (fromConfig && isValidHttpUrl(fromConfig)) return fromConfig;
+      const fromStorage = normalizeDbUrl(safeGetStorage(CLOUD_DB_STORAGE_KEY));
+      if (fromStorage && isValidHttpUrl(fromStorage)) return fromStorage;
+      return '';
+    }
+
+    function getSubmissionsColRef() {
+      return collection(db, 'artifacts', appId, 'public', 'data', 'gu_hcm_game3_submissions');
+    }
+
+    window.handleLogoTap = function () {
+      const now = Date.now();
+      logoTapTimestamps = logoTapTimestamps.filter(t => now - t <= 3000);
+      logoTapTimestamps.push(now);
+      if (logoTapTimestamps.length >= 5) {
+        logoTapTimestamps = [];
+        window.location.hash = '#host';
+        applyCurrentRoute();
+        showToast('Host Dashboard unlocked!', 'success');
+      }
+    };
+
+    function updateHostStorageBanners() {
+      const setupBanner = document.getElementById('host-cloud-setup-banner');
+      const syncBar = document.getElementById('host-sync-status-bar');
+      const syncText = document.getElementById('host-sync-status-text');
+      const changeBtn = document.getElementById('btn-change-cloud-db');
+
+      if (storageTier === 'firestore') {
+        setupBanner.classList.add('hidden');
+        syncBar.classList.remove('hidden');
+        syncText.textContent = 'Live Cloud Sync Active (Built-in Real-Time Database)';
+        changeBtn.classList.add('hidden');
+      } else if (storageTier === 'rtdb') {
+        setupBanner.classList.add('hidden');
+        syncBar.classList.remove('hidden');
+        syncText.textContent = `Live Multi-Phone Sync Active (${activeCloudDbUrl})`;
+        changeBtn.classList.remove('hidden');
+      } else {
+        setupBanner.classList.remove('hidden');
+        syncBar.classList.add('hidden');
+      }
+    }
+
+    window.toggleCloudSetupBanner = function () {
+      const banner = document.getElementById('host-cloud-setup-banner');
+      banner.classList.toggle('hidden');
+      document.getElementById('input-cloud-db-url').value = activeCloudDbUrl;
+    };
+
+    window.saveAndTestCloudDbUrl = async function () {
+      const raw = normalizeDbUrl(document.getElementById('input-cloud-db-url').value);
+      if (!isValidHttpUrl(raw)) {
+        showToast('Please enter a valid https:// Firebase Realtime Database URL.', 'error');
+        return;
+      }
+
+      try {
+        const res = await fetch(`${raw}/gu_hcm_game3_submissions.json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        activeCloudDbUrl = raw;
+        storageTier = 'rtdb';
+        safeSetStorage(CLOUD_DB_STORAGE_KEY, raw);
+        updateHostStorageBanners();
+        subscribeToSubmissions();
+        showToast('Connected! Live Multi-Phone Sync is now active.', 'success');
+      } catch (err) {
+        console.error('RTDB test error:', err);
+        showToast('Could not connect. Check that Realtime Database is in Test Mode.', 'error');
+      }
+    };
+
+    function applyCurrentRoute() {
+      if (isHostRoute()) {
+        clearInterval(gameTimerInterval);
+        showSection('view-host-dashboard');
+        renderRefGuide();
+        updateHostStorageBanners();
+        subscribeToSubmissions();
+      } else {
+        stopHostSubscriptions();
+        showSection('view-player-intro');
+      }
+    }
+
+    function stopHostSubscriptions() {
+      if (hostUnsubscribe) {
+        hostUnsubscribe();
+        hostUnsubscribe = null;
+      }
+      if (hostPollInterval) {
+        clearInterval(hostPollInterval);
+        hostPollInterval = null;
+      }
+    }
+
+    window.addEventListener('hashchange', applyCurrentRoute);
+
+    async function initApp() {
+      // Load saved QR preferences
+      qrLinkMode = safeGetStorage(QR_MODE_STORAGE_KEY) === 'gsites' ? 'gsites' : 'single';
+      savedSingleUrl = safeGetStorage(QR_SINGLE_URL_KEY);
+      savedGsitesPlayerUrl = safeGetStorage(QR_GSITES_PLAYER_KEY);
+      savedGsitesHostUrl = safeGetStorage(QR_GSITES_HOST_KEY);
+
+      // Tier 1: Built-in Firestore (Gemini Canvas)
+      if (firebaseConfig && firebaseConfig.apiKey) {
+        try {
+          app = initializeApp(firebaseConfig);
+          auth = getAuth(app);
+          db = getFirestore(app);
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+          storageTier = 'firestore';
+        } catch (err) {
+          console.warn('Tier 1 Firestore unavailable, falling back:', err);
+        }
+      }
+
+      // Tier 2: External Cloud Sync via Firebase Realtime Database REST API
+      if (storageTier !== 'firestore') {
+        const dbUrl = resolveCloudDbUrl();
+        if (dbUrl) {
+          activeCloudDbUrl = dbUrl;
+          storageTier = 'rtdb';
+        } else {
+          // Tier 3: Graceful Local Fallback (Zero blocking error screens!)
+          storageTier = 'local';
+        }
+      }
+
+      document.getElementById('view-loading').classList.add('hidden');
+      applyCurrentRoute();
+    }
+// ... existing code ...
+    window.submitPlayerAnswers = async function (isAutoTimeout) {
+      if (isSubmitting) return;
+      isSubmitting = true;
+      clearInterval(gameTimerInterval);
+
+      for (let i = 0; i < 6; i++) {
+        const el = document.getElementById(`cat-input-${i}`);
+        if (el) el.disabled = true;
+      }
+      const btn = document.getElementById('btn-submit-answers');
+      btn.disabled = true;
+      btn.textContent = 'Saving Answers...';
+
+      const cleanedAnswers = playerAnswers.map(a => (a || '').trim());
+      const filledCount = cleanedAnswers.filter(a => a.length > 0).length;
+      const timeUsedSeconds = Math.min(FIXED_TIME_SECONDS, Math.max(1, FIXED_TIME_SECONDS - secondsRemaining));
+      const payload = {
+        playerName,
+        answers: cleanedAnswers,
+        filledCount,
+        timeUsedSeconds,
+        autoSubmitted: Boolean(isAutoTimeout),
+        submittedAtISO: new Date().toISOString(),
+        uid: currentUser?.uid || ('local-' + Date.now())
+      };
+
+      try {
+        if (storageTier === 'firestore' && currentUser) {
+          await addDoc(getSubmissionsColRef(), { ...payload, submittedAt: serverTimestamp() });
+        } else if (storageTier === 'rtdb' && activeCloudDbUrl) {
+          const res = await fetch(`${activeCloudDbUrl}/gu_hcm_game3_submissions.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`RTDB HTTP ${res.status}`);
+        } else {
+          const existing = loadLocalSubmissions();
+          existing.unshift({ id: 'loc_' + Date.now(), ...payload });
+          safeSetStorage(LOCAL_SUBS_KEY, JSON.stringify(existing));
+        }
+
+        document.getElementById('sub-confirm-name').textContent = playerName;
+        document.getElementById('sub-confirm-time').textContent = formatSec(timeUsedSeconds);
+        document.getElementById('sub-confirm-count').textContent = `${filledCount} / 6`;
+        document.getElementById('sub-own-answers').innerHTML = CATEGORIES.map((cat, idx) => `
+          <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+            <div class="text-[10px] font-extrabold uppercase text-gu-slate">${cat.num}. ${cat.name}</div>
+            <div class="font-semibold text-gu-navy mt-0.5 break-words">
+              ${cleanedAnswers[idx] ? escapeHtml(cleanedAnswers[idx]) : '<span class="italic text-slate-400 font-normal">— blank —</span>'}
+            </div>
+          </div>
+        `).join('');
+
+        showSection('view-player-submitted');
+        showToast(isAutoTimeout ? "Time's up! Answers saved automatically." : 'Answers saved for the Host!', 'success');
+      } catch (err) {
+        console.error('Submit error:', err);
+        isSubmitting = false;
+        btn.disabled = false;
+        btn.textContent = '✓ Submit Answers';
+        for (let i = 0; i < 6; i++) {
+          const el = document.getElementById(`cat-input-${i}`);
+          if (el) el.disabled = false;
+        }
+        showToast('Failed to save answers. Please try again.', 'error');
+      }
+    };
+// ... existing code ...
+    // =========================================================================
+    // 5. HOST REAL-TIME DASHBOARD, GRADING & LEADERBOARD (3-TIER ADAPTER)
+    // =========================================================================
+    function loadLocalSubmissions() {
+      try {
+        const raw = safeGetStorage(LOCAL_SUBS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function sortSubmissionsDesc(list) {
+      return list.sort((a, b) => {
+        const ta = a.submittedAt?.toMillis ? a.submittedAt.toMillis() : Date.parse(a.submittedAtISO || 0);
+        const tb = b.submittedAt?.toMillis ? b.submittedAt.toMillis() : Date.parse(b.submittedAtISO || 0);
+        return tb - ta;
+      });
+    }
+
+    async function fetchRtdbSubmissions() {
+      if (!activeCloudDbUrl) return;
+      try {
+        const res = await fetch(`${activeCloudDbUrl}/gu_hcm_game3_submissions.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        const list = data ? Object.entries(data).map(([id, val]) => ({ id, ...val })) : [];
+        submissions = sortSubmissionsDesc(list);
+        renderHostSubmissions();
+      } catch (err) {
+        console.error('RTDB poll error:', err);
+      }
+    }
+
+    function subscribeToSubmissions() {
+      stopHostSubscriptions();
+
+      if (storageTier === 'firestore' && currentUser) {
+        hostUnsubscribe = onSnapshot(
+          getSubmissionsColRef(),
+          (snapshot) => {
+            const list = [];
+            snapshot.forEach(docSnap => list.push({ id: docSnap.id, ...docSnap.data() }));
+            submissions = sortSubmissionsDesc(list);
+            renderHostSubmissions();
+          },
+          (err) => {
+            console.error('Host snapshot error:', err);
+            showToast('Error syncing submissions.', 'error');
+          }
+        );
+      } else if (storageTier === 'rtdb' && activeCloudDbUrl) {
+        fetchRtdbSubmissions();
+        hostPollInterval = setInterval(fetchRtdbSubmissions, 3000);
+      } else {
+        submissions = sortSubmissionsDesc(loadLocalSubmissions());
+        renderHostSubmissions();
+        hostPollInterval = setInterval(() => {
+          submissions = sortSubmissionsDesc(loadLocalSubmissions());
+          renderHostSubmissions();
+        }, 2500);
+      }
+    }
+// ... existing code ...
+    window.confirmClearAllAnswers = async function () {
+      window.closeClearModal();
+      try {
+        if (storageTier === 'firestore' && currentUser) {
+          await Promise.all(
+            submissions.map(sub => deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'gu_hcm_game3_submissions', sub.id)))
+          );
+        } else if (storageTier === 'rtdb' && activeCloudDbUrl) {
+          const res = await fetch(`${activeCloudDbUrl}/gu_hcm_game3_submissions.json`, { method: 'DELETE' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          submissions = [];
+          renderHostSubmissions();
+        } else {
+          safeSetStorage(LOCAL_SUBS_KEY, '[]');
+          submissions = [];
+          renderHostSubmissions();
+        }
+        hostGrades = {};
+        showToast('All submissions cleared!', 'success');
+      } catch (err) {
+        console.error('Clear error:', err);
+        showToast('Failed to clear submissions.', 'error');
+      }
+    };
+
+    // =========================================================================
+    // 7. SMART URL HANDLING (ZERO EXAMPLE.COM), 2-MODE QR & HIGH-RES PNG
+    // =========================================================================
+    function isValidHttpUrl(str) {
+      try {
+        const u = new URL(str);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }
+
+    function isRealPublicUrl(href) {
+      if (!href || !href.toLowerCase().startsWith('https://')) return false;
+      const lower = href.toLowerCase();
+      const blocked = ['googleusercontent.com', 'about:', 'blob:', 'file:', 'localhost', '127.0.0.1', 'sandbox'];
+      return !blocked.some(b => lower.includes(b));
+    }
+
+    function getAutoPublicBaseUrl() {
+      const href = window.location.href;
+      if (!isRealPublicUrl(href)) return '';
+      try {
+        const u = new URL(href);
+        u.searchParams.delete('role');
+        u.hash = '';
+        return u.toString();
+      } catch {
+        return '';
+      }
+    }
+
+    window.getPlayerUrl = function () {
+      if (qrLinkMode === 'gsites') {
+        const raw = savedGsitesPlayerUrl.trim();
+        return isValidHttpUrl(raw) ? raw : '';
+      }
+      const base = (savedSingleUrl.trim() || getAutoPublicBaseUrl());
+      if (!isValidHttpUrl(base)) return '';
+      try {
+        const u = new URL(base);
+        u.searchParams.delete('role');
+        if (storageTier === 'rtdb' && activeCloudDbUrl) u.searchParams.set('db', activeCloudDbUrl);
+        u.hash = '';
+        return u.toString();
+      } catch {
+        return '';
+      }
+    };
+
+    window.getHostUrl = function () {
+      if (qrLinkMode === 'gsites') {
+        const raw = savedGsitesHostUrl.trim();
+        return isValidHttpUrl(raw) ? raw : '';
+      }
+      const base = (savedSingleUrl.trim() || getAutoPublicBaseUrl());
+      if (!isValidHttpUrl(base)) return '';
+      try {
+        const u = new URL(base);
+        u.searchParams.set('role', 'host');
+        if (storageTier === 'rtdb' && activeCloudDbUrl) u.searchParams.set('db', activeCloudDbUrl);
+        u.hash = '';
+        return u.toString();
+      } catch {
+        return '';
+      }
+    };
+
+    function renderSingleQr(kind, url) {
+      const canvas = document.getElementById(`canvas-qr-${kind}`);
+      const placeholder = document.getElementById(`placeholder-qr-${kind}`);
+      const badge = document.getElementById(`verify-badge-${kind}`);
+      const urlBox = document.getElementById(`url-box-${kind}`);
+      const dlBtn = document.getElementById(`btn-dl-qr-${kind}`);
+      const cpBtn = document.getElementById(`btn-cp-qr-${kind}`);
+      const opBtn = document.getElementById(`btn-op-qr-${kind}`);
+
+      if (!url || !isValidHttpUrl(url)) {
+        canvas.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        lastQrObjects[kind] = null;
+        badge.className = 'mb-3 px-3 py-1 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-600';
+        badge.textContent = 'Waiting for Published URL';
+        urlBox.textContent = 'Paste your published https:// link above...';
+        if (dlBtn) dlBtn.disabled = true;
+        if (cpBtn) cpBtn.disabled = true;
+        if (opBtn) opBtn.disabled = true;
+        return;
+      }
+
+      try {
+        const qrObj = QR.generate(url);
+        const finderOk = QR.verifyFinderPatterns(qrObj);
+        QR.renderToCanvas(canvas, qrObj, 260);
+        canvas.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        lastQrObjects[kind] = qrObj;
+
+        urlBox.textContent = url;
+        if (finderOk) {
+          badge.className = 'mb-3 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300';
+          badge.textContent = `✓ Ready to Scan (v${qrObj.version} • ${qrObj.size}×${qrObj.size})`;
+        } else {
+          badge.className = 'mb-3 px-3 py-1 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300';
+          badge.textContent = '⚠ Verification warning';
+        }
+        if (dlBtn) dlBtn.disabled = false;
+        if (cpBtn) cpBtn.disabled = false;
+        if (opBtn) opBtn.disabled = false;
+      } catch (err) {
+        console.error('QR generation error:', err);
+        canvas.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        lastQrObjects[kind] = null;
+        badge.className = 'mb-3 px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 border border-rose-300';
+        badge.textContent = '✕ Link too long for QR';
+        urlBox.textContent = url;
+        if (dlBtn) dlBtn.disabled = true;
+        if (cpBtn) cpBtn.disabled = false;
+        if (opBtn) opBtn.disabled = false;
+      }
+    }
+
+    function refreshBothQrCodes() {
+      const playerUrl = window.getPlayerUrl();
+      const hostUrl = window.getHostUrl();
+      const hasAnyRealUrl = Boolean(playerUrl || hostUrl);
+
+      document.getElementById('qr-preview-warning').classList.toggle('hidden', isRealPublicUrl(window.location.href) || hasAnyRealUrl);
+
+      document.getElementById('btn-qr-mode-single').className = `px-3.5 py-2 rounded-lg text-xs font-extrabold transition ${qrLinkMode === 'single' ? 'bg-gu-navy text-white' : 'text-gu-slate hover:text-gu-navy'}`;
+      document.getElementById('btn-qr-mode-gsites').className = `px-3.5 py-2 rounded-lg text-xs font-extrabold transition ${qrLinkMode === 'gsites' ? 'bg-gu-navy text-white' : 'text-gu-slate hover:text-gu-navy'}`;
+      document.getElementById('qr-input-single-wrap').classList.toggle('hidden', qrLinkMode !== 'single');
+      document.getElementById('qr-input-gsites-wrap').classList.toggle('hidden', qrLinkMode !== 'gsites');
+
+      renderSingleQr('player', playerUrl);
+      renderSingleQr('host', hostUrl);
+    }
+
+    window.setQrLinkMode = function (mode) {
+      qrLinkMode = mode;
+      safeSetStorage(QR_MODE_STORAGE_KEY, mode);
+      refreshBothQrCodes();
+    };
+
+    window.handleSingleUrlInput = function (val) {
+      savedSingleUrl = val.trim();
+      safeSetStorage(QR_SINGLE_URL_KEY, savedSingleUrl);
+      refreshBothQrCodes();
+    };
+
+    window.handleGsitesUrlInput = function (which, val) {
+      if (which === 'player') {
+        savedGsitesPlayerUrl = val.trim();
+        safeSetStorage(QR_GSITES_PLAYER_KEY, savedGsitesPlayerUrl);
+      } else {
+        savedGsitesHostUrl = val.trim();
+        safeSetStorage(QR_GSITES_HOST_KEY, savedGsitesHostUrl);
+      }
+      refreshBothQrCodes();
+    };
+
+    window.clearSavedQrLinks = function () {
+      savedSingleUrl = '';
+      savedGsitesPlayerUrl = '';
+      savedGsitesHostUrl = '';
+      safeSetStorage(QR_SINGLE_URL_KEY, '');
+      safeSetStorage(QR_GSITES_PLAYER_KEY, '');
+      safeSetStorage(QR_GSITES_HOST_KEY, '');
+      document.getElementById('input-live-base-url').value = getAutoPublicBaseUrl();
+      document.getElementById('input-gsites-player-url').value = '';
+      document.getElementById('input-gsites-host-url').value = '';
+      refreshBothQrCodes();
+      showToast('Saved QR links cleared.', 'info');
+    };
+
+    window.openDualQrModal = function () {
+      document.getElementById('dual-qr-modal').classList.remove('hidden');
+      document.getElementById('input-live-base-url').value = savedSingleUrl || getAutoPublicBaseUrl();
+      document.getElementById('input-gsites-player-url').value = savedGsitesPlayerUrl;
+      document.getElementById('input-gsites-host-url').value = savedGsitesHostUrl;
+      refreshBothQrCodes();
+    };
+
+    window.closeDualQrModal = function () {
+      document.getElementById('dual-qr-modal').classList.add('hidden');
+    };
+
+    window.openTestLink = function (url) {
+      if (!url || !isValidHttpUrl(url)) {
+        showToast('Paste a real https:// link first.', 'error');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    };
+
+    window.openHostDirectTest = function () {
+      const hostUrl = window.getHostUrl();
+      if (hostUrl && isRealPublicUrl(window.location.href)) {
+        window.open(hostUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        window.closeDualQrModal();
+        window.location.hash = '#host';
+        applyCurrentRoute();
+      }
+    };
+// ... existing code ...
